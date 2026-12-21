@@ -21,7 +21,25 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Check Synopsys configuration
+        id: synopsys-config
+        env:
+          COVERITY_URL: ${{ secrets.COVERITY_URL }}
+          BLACKDUCK_URL: ${{ secrets.BLACKDUCK_URL }}
+          POLARIS_SERVER_URL: ${{ secrets.POLARIS_SERVER_URL }}
+        run: |
+          if [[ -n "$POLARIS_SERVER_URL" ]]; then
+            echo "scan_type=polaris" >> "$GITHUB_OUTPUT"
+          elif [[ -n "$COVERITY_URL" ]]; then
+            echo "scan_type=coverity" >> "$GITHUB_OUTPUT"
+          elif [[ -n "$BLACKDUCK_URL" ]]; then
+            echo "scan_type=blackduck" >> "$GITHUB_OUTPUT"
+          else
+            echo "scan_type=none" >> "$GITHUB_OUTPUT"
+            echo "::warning::No Synopsys scanner URL is configured. Configure POLARIS_SERVER_URL, COVERITY_URL, or BLACKDUCK_URL in repository secrets to enable security scanning."
+          fi
       - name: Synopsys Action
+        if: steps.synopsys-config.outputs.scan_type != 'none'
         uses: synopsys-sig/synopsys-action@v1.6.0
         with:
           #------------------------------------------COVERITY-----------------------------------------
