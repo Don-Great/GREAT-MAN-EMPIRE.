@@ -1,153 +1,76 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080808">
-<title>GREAT-MAN EMPIRE | Admin</title>
+<title>GREAT-MAN EMPIRE | Owner Dashboard</title>
 <style>
-:root{--gold:#d9b45b;--gold2:#f6df9a;--black:#080808;--panel:#111;--muted:#aaa}
+:root{--gold:#d9b45b;--gold2:#f6df9a;--black:#080808;--panel:#111;--muted:#aaa;--line:#40331c}
 *{box-sizing:border-box}body{margin:0;background:var(--black);color:#f6f2e9;font-family:Arial,Helvetica,sans-serif}
-header{padding:18px 5vw;border-bottom:1px solid #4d3c19;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-header h1{font:26px Georgia,serif;color:var(--gold);margin:0}header p{margin:5px 0 0;color:var(--muted);font-size:12px}
-main{max-width:1100px;margin:30px auto;padding:0 16px}.panel{background:#101010;border:1px solid #3b301b;padding:24px;margin:18px 0;border-radius:4px}
-h2{font:27px Georgia,serif;color:var(--gold);font-weight:400;margin:0 0 18px}
-label{display:block;color:#cdbb8d;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin:12px 0 6px}
-input,select{width:100%;background:#080808;border:1px solid #514326;color:#fff;padding:13px;border-radius:2px}
-button{cursor:pointer;background:linear-gradient(120deg,#a77a26,#f3d98d,#b68a35);color:#0a0906;border:0;padding:12px 18px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;font-size:11px;border-radius:2px;margin:10px 8px 0 0}
-button.secondary{background:transparent;border:1px solid var(--gold);color:var(--gold)}
-.muted{color:var(--muted);font-size:13px;line-height:1.6}.hidden{display:none!important}
-.notice{padding:12px;border:1px solid #514326;background:#0b0b0b;margin:12px 0;color:var(--gold2);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.stat{background:#090909;border:1px solid #3b301b;padding:16px}.stat strong{display:block;color:var(--gold);font:26px Georgia,serif;margin-top:6px}
-.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}th,td{text-align:left;padding:12px;border-bottom:1px solid #332a18;vertical-align:top}th{color:var(--gold2);font-weight:600}td select{min-width:130px;padding:8px}
-.order{border:1px solid #3b301b;padding:14px;margin:12px 0;background:#0b0b0b}.orderhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.gold{color:var(--gold)}
-@media(max-width:650px){.grid{grid-template-columns:1fr}.panel{padding:17px}header h1{font-size:21px}}
+header{padding:17px 4vw;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header h1{font:25px Georgia,serif;color:var(--gold);margin:0}header p{margin:5px 0 0;color:var(--muted);font-size:12px}
+main{max-width:1250px;margin:25px auto;padding:0 14px}.panel{background:var(--panel);border:1px solid var(--line);padding:20px;margin:16px 0;border-radius:4px}
+h2{font:25px Georgia,serif;color:var(--gold);font-weight:400;margin:0 0 15px}h3{color:var(--gold2);font:18px Georgia,serif}
+label{display:block;color:#cdbb8d;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 6px}
+input,select,textarea{width:100%;background:#080808;border:1px solid #514326;color:#fff;padding:12px;border-radius:2px}
+textarea{min-height:70px}button{cursor:pointer;background:linear-gradient(120deg,#a77a26,#f3d98d,#b68a35);color:#0a0906;border:0;padding:12px 16px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;font-size:10px;border-radius:2px;margin:8px 7px 0 0}
+button.secondary{background:transparent;border:1px solid var(--gold);color:var(--gold)}button.danger{background:#401c18;color:#ffe4df;border:1px solid #9d4b3e}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}.hidden{display:none!important}.notice{padding:12px;border:1px solid #514326;background:#0b0b0b;margin:12px 0;color:var(--gold2);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.stat{background:#090909;border:1px solid var(--line);padding:15px}.stat strong{display:block;color:var(--gold);font:27px Georgia,serif;margin-top:6px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tabs button{background:#151515;border:1px solid #514326;color:#eee}.tabs button.active{background:var(--gold);color:#080808}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:700px;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid #332a18;vertical-align:middle}th{color:var(--gold2)}td input,td select{min-width:78px;padding:8px}
+.order,.productbox{border:1px solid var(--line);padding:14px;margin:12px 0;background:#0b0b0b}.orderhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.gold{color:var(--gold)}.sizes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.actions{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:1fr}.sizes{grid-template-columns:repeat(3,minmax(0,1fr))}.panel{padding:15px}header h1{font-size:20px}}
 </style>
 </head>
 <body>
-<header>
-  <div><h1>GREAT-MAN EMPIRE</h1><p>Private owner administration</p></div>
-  <button id="logoutBtn" class="secondary hidden" onclick="logoutAdmin()">Log out</button>
-</header>
+<header><div><h1>GREAT-MAN EMPIRE</h1><p>Private owner control centre · Inventory by clothing size</p></div><div><a href="index.html" style="color:#d9b45b;font-size:12px">View store</a> <button id="logoutBtn" class="secondary hidden" onclick="logoutAdmin()">Log out</button></div></header>
 <main>
-  <section id="loginPanel" class="panel">
-    <h2>Admin Login</h2>
-    <p class="muted">Sign in with your existing GREAT-MAN EMPIRE account. Only an account listed in the admin_user table can enter.</p>
-    <label for="email">Email address</label><input id="email" type="email" autocomplete="username" placeholder="Your admin email">
-    <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Your account password">
-    <button onclick="adminLogin()">Sign in to dashboard</button>
-    <p id="loginMessage" class="notice" role="status">Your admin access will be checked securely against the admin_user table.</p>
-  </section>
-
-  <section id="dashboard" class="hidden">
-    <div class="panel">
-      <h2>Admin Dashboard</h2>
-      <p id="welcome" class="muted"></p>
-      <div class="grid">
-        <div class="stat">Total orders<strong id="orderCount">—</strong></div>
-        <div class="stat">Products<strong id="productCount">—</strong></div>
-        <div class="stat">Pending payments<strong id="pendingCount">—</strong></div>
-      </div>
-      <button onclick="refreshDashboard()">Refresh dashboard</button>
-    </div>
-    <div class="panel">
-      <h2>Customer Orders</h2>
-      <p class="muted">Review each order and update its order status and payment status only after checking the transfer in your bank account.</p>
-      <div id="ordersArea" class="muted">Loading orders…</div>
-    </div>
-    <div class="panel">
-      <h2>Products & Stock</h2>
-      <div id="productsArea" class="muted">Loading products…</div>
-    </div>
-  </section>
+<section id="loginPanel" class="panel">
+<h2>Owner / Admin Login</h2><p class="muted">Use the existing Supabase account already registered in your admin_user table.</p>
+<label>Email address</label><input id="email" type="email" autocomplete="username" placeholder="Admin email">
+<label>Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Account password">
+<button onclick="adminLogin()">Sign in to dashboard</button><p id="loginMessage" class="notice">Your account will be checked against the private admin list.</p>
+</section>
+<section id="dashboard" class="hidden">
+<div class="panel"><div class="orderhead"><div><h2>Owner Dashboard</h2><p id="welcome" class="muted"></p></div><button class="secondary" onclick="refreshDashboard()">Refresh data</button></div>
+<div class="grid">
+<div class="stat">Total orders<strong id="orderCount">—</strong></div><div class="stat">Products<strong id="productCount">—</strong></div><div class="stat">Pending payments<strong id="pendingCount">—</strong></div><div class="stat">Paid sales<strong id="salesTotal">—</strong></div>
+</div><p id="lowStock" class="notice">Checking stock levels…</p></div>
+<div class="tabs"><button id="tabOrders" class="active" onclick="showTab('orders')">Orders & payments</button><button id="tabInventory" onclick="showTab('inventory')">Stock by size</button><button id="tabProducts" onclick="showTab('products')">Add / edit products</button></div>
+<section id="ordersTab" class="panel"><h2>Customer Orders</h2><p class="muted">Review customer details, sizes, quantities and transfer references. Confirm payment only after checking your bank account.</p><div id="ordersArea" class="muted">Loading orders…</div></section>
+<section id="inventoryTab" class="panel hidden"><h2>Inventory by size</h2><p class="muted">Enter the quantity physically available for each size. Saving updates the live stock count. New orders reserve the selected size automatically.</p><div id="inventoryArea" class="muted">Loading inventory…</div></section>
+<section id="productsTab" class="panel hidden"><h2>Add a new product</h2>
+<div class="formgrid"><div><label>Product name</label><input id="newName" placeholder="e.g. Empire Signature Polo"></div><div><label>SKU (unique)</label><input id="newSku" placeholder="e.g. polo-black"></div><div><label>Price (₦)</label><input id="newPrice" type="number" min="0" step="1"></div><div><label>Category</label><input id="newCategory" placeholder="Polo / Tank Top / Trousers"></div><div><label>Product image URL</label><input id="newImage" placeholder="Paste image URL"></div><div><label>Description</label><input id="newDescription" placeholder="Short product description"></div></div>
+<h3>Opening stock by size</h3><div class="sizes" id="newSizeFields"></div><button onclick="createProduct()">Save new product</button><p id="productMessage" class="muted"></p>
+<hr style="border-color:#40331c;margin:25px 0"><h2>Existing products</h2><div id="productsArea" class="muted">Loading products…</div></section>
+</section>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL='https://ezlnxtftzpphknnmoxkx.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_IcOkfzgiA6iknlqDuRfAyQ_j8K3s9_D';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id),SIZES=['S','M','L','XL','XXL'];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>'₦'+Number(n||0).toLocaleString('en-NG');
-let adminUser=null;
-
-async function verifyAdmin(user){
-  if(!user)return false;
-  const {data,error}=await db.from('admin_user').select('user_id').eq('user_id',user.id).maybeSingle();
-  if(error){$('loginMessage').textContent='Could not verify admin access: '+error.message;return false}
-  return !!data;
-}
-function showDashboard(user){
-  adminUser=user;
-  $('loginPanel').classList.add('hidden');
-  $('dashboard').classList.remove('hidden');
-  $('logoutBtn').classList.remove('hidden');
-  $('welcome').textContent='Signed in as '+user.email+' · Admin access verified.';
-  refreshDashboard();
-}
-async function adminLogin(){
-  const email=$('email').value.trim().toLowerCase(),password=$('password').value;
-  if(!email||!password){$('loginMessage').textContent='Enter your email and password.';return}
-  $('loginMessage').textContent='Signing in and checking admin permission…';
-  const {data,error}=await db.auth.signInWithPassword({email,password});
-  if(error){$('loginMessage').textContent=error.message;return}
-  const allowed=await verifyAdmin(data.user);
-  if(!allowed){
-    await db.auth.signOut();
-    $('loginMessage').textContent='Access denied. This account is not listed in admin_user. Use the existing admin account; do not create another account.';
-    return;
-  }
-  showDashboard(data.user);
-}
-async function refreshDashboard(){
-  if(!adminUser)return;
-  $('ordersArea').textContent='Loading orders…';$('productsArea').textContent='Loading products…';
-  const [or,pr]=await Promise.all([
-    db.from('orders').select('id,user_id,full_name,email,phone,shipping_address,total_amount,status,payment_status,created_at,payment_method,payment_reference,order_items(product_name,quantity,size,line_total)').order('created_at',{ascending:false}),
-    db.from('products').select('id,sku,name,price,stock_quantity,is_active').order('name')
-  ]);
-  if(or.error){$('ordersArea').textContent='Orders error: '+or.error.message;return}
-  if(pr.error){$('productsArea').textContent='Products error: '+pr.error.message}
-  const orders=or.data||[],products=pr.data||[];
-  $('orderCount').textContent=orders.length;
-  $('productCount').textContent=products.length;
-  $('pendingCount').textContent=orders.filter(o=>(o.payment_status||'').toLowerCase()!=='paid').length;
-  $('ordersArea').innerHTML=orders.length?orders.map(o=>`
-    <article class="order">
-      <div class="orderhead"><strong class="gold">Order ${esc(o.id)}</strong><span class="muted">${o.created_at?new Date(o.created_at).toLocaleString():''}</span></div>
-      <p><b>${esc(o.full_name||'Customer')}</b> · ${esc(o.email||'')} · ${esc(o.phone||'')}</p>
-      <p class="muted">Delivery: ${esc(o.shipping_address||'Not supplied')}<br>Payment method: ${esc(o.payment_method||'Not recorded')}<br>Reference: ${esc(o.payment_reference||'Not supplied')}</p>
-      <p>${(o.order_items||[]).map(i=>`${esc(i.product_name)} · ${esc(i.size||'Size not specified')} × ${esc(i.quantity)} — ${money(i.line_total)}`).join('<br>')}</p>
-      <p><strong class="gold">Total: ${money(o.total_amount)}</strong></p>
-      <div class="grid">
-        <div><label>Order status</label><select id="status-${esc(o.id)}"><option ${o.status==='pending'?'selected':''}>pending</option><option ${o.status==='processing'?'selected':''}>processing</option><option ${o.status==='shipped'?'selected':''}>shipped</option><option ${o.status==='delivered'?'selected':''}>delivered</option><option ${o.status==='cancelled'?'selected':''}>cancelled</option></select></div>
-        <div><label>Payment status</label><select id="payment-${esc(o.id)}"><option ${o.payment_status==='pending'?'selected':''}>pending</option><option ${o.payment_status==='paid'?'selected':''}>paid</option><option ${o.payment_status==='failed'?'selected':''}>failed</option><option ${o.payment_status==='refunded'?'selected':''}>refunded</option></select></div>
-      </div>
-      <button onclick="saveOrder('${esc(o.id)}')">Save order update</button>
-    </article>`).join(''):'No customer orders have been placed yet.';
-  $('productsArea').innerHTML=products.length?`<div class="tablewrap"><table><thead><tr><th>Product</th><th>SKU</th><th>Price</th><th>Stock</th><th>Active</th></tr></thead><tbody>${products.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.sku)}</td><td>${money(p.price)}</td><td>${esc(p.stock_quantity)}</td><td>${p.is_active?'Yes':'No'}</td></tr>`).join('')}</tbody></table></div>`:'No products found.';
-}
-async function saveOrder(id){
-  if(!adminUser)return;
-  const status=$('status-'+id).value,payment_status=$('payment-'+id).value;
-  const {error}=await db.from('orders').update({status,payment_status}).eq('id',id);
-  if(error){alert('Could not update order: '+error.message);return}
-  alert('Order updated successfully.');refreshDashboard();
-}
-async function logoutAdmin(){
-  await db.auth.signOut();adminUser=null;
-  $('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden');$('logoutBtn').classList.add('hidden');
-  $('loginMessage').textContent='You have logged out.';
-}
-(async()=>{
-  const {data}=await db.auth.getSession();
-  if(data.session){
-    const ok=await verifyAdmin(data.session.user);
-    if(ok)showDashboard(data.session.user);
-    else {await db.auth.signOut();$('loginMessage').textContent='Please sign in with the account registered in admin_user.'}
-  }
-})();
+let adminUser=null,productCache=[],stockCache={};
+function message(id,msg){$(id).textContent=msg}
+async function verifyAdmin(user){if(!user)return false;const {data,error}=await db.from('admin_user').select('user_id').eq('user_id',user.id).maybeSingle();if(error){message('loginMessage','Admin check failed: '+error.message);return false}return !!data}
+function showDashboard(user){adminUser=user;$('loginPanel').classList.add('hidden');$('dashboard').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');message('welcome','Signed in as '+user.email+' · Admin access verified.');refreshDashboard()}
+async function adminLogin(){const email=$('email').value.trim().toLowerCase(),password=$('password').value;if(!email||!password)return message('loginMessage','Enter your email and password.');message('loginMessage','Signing in and checking owner permission…');const {data,error}=await db.auth.signInWithPassword({email,password});if(error)return message('loginMessage',error.message);if(!await verifyAdmin(data.user)){await db.auth.signOut();return message('loginMessage','Access denied. This account is not registered as an admin.')}showDashboard(data.user)}
+function showTab(tab){['orders','inventory','products'].forEach(t=>{$(t+'Tab').classList.toggle('hidden',t!==tab);$('tab'+t[0].toUpperCase()+t.slice(1)).classList.toggle('active',t===tab)})}
+async function refreshDashboard(){if(!adminUser)return;['ordersArea','inventoryArea','productsArea'].forEach(id=>message(id,'Loading…'));const [or,pr,sr]=await Promise.all([db.from('orders').select('id,full_name,email,phone,shipping_address,total_amount,status,payment_status,created_at,payment_method,payment_reference,order_items(product_name,quantity,size,line_total)').order('created_at',{ascending:false}),db.from('products').select('id,sku,name,description,category,price,image_url,stock_quantity,is_active').order('name'),db.from('product_size_stock').select('product_id,size,quantity')]);if(or.error){message('ordersArea','Orders error: '+or.error.message);return}if(pr.error){message('productsArea','Products error: '+pr.error.message);return}if(sr.error){message('inventoryArea','Size inventory error: '+sr.error.message+' — run the supplied inventory SQL setup first.');return}productCache=pr.data||[];stockCache={};(sr.data||[]).forEach(x=>{(stockCache[x.product_id]??={})[x.size]=x.quantity});const orders=or.data||[];$('orderCount').textContent=orders.length;$('productCount').textContent=productCache.length;$('pendingCount').textContent=orders.filter(o=>(o.payment_status||'').toLowerCase()!=='paid').length;$('salesTotal').textContent=money(orders.filter(o=>(o.payment_status||'').toLowerCase()==='paid').reduce((a,o)=>a+Number(o.total_amount||0),0));const low=[];productCache.forEach(p=>{const sum=SIZES.reduce((a,s)=>a+Number(stockCache[p.id]?.[s]||0),0);if(sum<=5)low.push(p.name+' ('+sum+')')});message('lowStock',low.length?'Low stock (5 or fewer): '+low.join(', '):'Stock check complete: no products are at or below 5 total units.');
+renderOrders(orders);renderInventory();renderProducts();renderNewSizes()}
+function renderOrders(orders){$('ordersArea').innerHTML=orders.length?orders.map(o=>`<article class="order"><div class="orderhead"><b class="gold">Order ${esc(o.id)}</b><span class="muted">${o.created_at?new Date(o.created_at).toLocaleString():''}</span></div><p><b>${esc(o.full_name||'Customer')}</b> · ${esc(o.email||'')} · ${esc(o.phone||'')}</p><p class="muted">Delivery: ${esc(o.shipping_address||'Not supplied')}<br>Payment method: ${esc(o.payment_method||'Not recorded')}<br>Transfer reference: ${esc(o.payment_reference||'Not supplied')}</p><p>${(o.order_items||[]).map(i=>`${esc(i.product_name)} · ${esc(i.size||'No size')} × ${esc(i.quantity)} — ${money(i.line_total)}`).join('<br>')}</p><b class="gold">Total: ${money(o.total_amount)}</b><div class="formgrid"><div><label>Order status</label><select id="os-${esc(o.id)}">${['pending','processing','shipped','delivered','cancelled'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select></div><div><label>Payment status</label><select id="ps-${esc(o.id)}">${['pending','paid','failed','refunded'].map(s=>`<option ${o.payment_status===s?'selected':''}>${s}</option>`).join('')}</select></div></div><button onclick="saveOrder('${esc(o.id)}')">Save order update</button></article>`).join(''):'No customer orders yet.'}
+function renderInventory(){$('inventoryArea').innerHTML=productCache.map(p=>`<div class="productbox"><div class="orderhead"><b>${esc(p.name)}</b><span class="muted">Total: ${SIZES.reduce((a,s)=>a+Number(stockCache[p.id]?.[s]||0),0)} units</span></div><div class="sizes">${SIZES.map(s=>`<div><label>${s}</label><input id="qty-${p.id}-${s}" type="number" min="0" step="1" value="${Number(stockCache[p.id]?.[s]||0)}"></div>`).join('')}</div><button onclick="saveStock('${p.id}')">Save ${esc(p.name)} stock</button></div>`).join('')||'No products found.'}
+function renderProducts(){$('productsArea').innerHTML=productCache.map(p=>`<div class="productbox"><div class="orderhead"><b>${esc(p.name)}</b><span class="muted">${esc(p.sku||'No SKU')}</span></div><div class="formgrid"><div><label>Price (₦)</label><input id="price-${p.id}" type="number" min="0" value="${Number(p.price)}"></div><div><label>Product status</label><select id="active-${p.id}"><option value="true" ${p.is_active?'selected':''}>Active</option><option value="false" ${!p.is_active?'selected':''}>Hidden</option></select></div></div><button onclick="saveProduct('${p.id}')">Save product changes</button><button class="secondary" onclick="showTab('inventory')">Edit size stock</button></div>`).join('')||'No products found.'}
+function renderNewSizes(){$('newSizeFields').innerHTML=SIZES.map(s=>`<div><label>${s}</label><input id="new-${s}" type="number" min="0" step="1" value="0"></div>`).join('')}
+async function saveStock(id){const rows=SIZES.map(size=>({product_id:id,size,quantity:Number($('qty-'+id+'-'+size).value)}));if(rows.some(x=>!Number.isInteger(x.quantity)||x.quantity<0))return alert('Stock quantities must be whole numbers of zero or more.');const {error}=await db.from('product_size_stock').upsert(rows,{onConflict:'product_id,size'});if(error)return alert('Could not save stock: '+error.message);const total=rows.reduce((a,x)=>a+x.quantity,0);const upd=await db.from('products').update({stock_quantity:total}).eq('id',id);if(upd.error)return alert('Size stock saved, but total stock update failed: '+upd.error.message);alert('Size stock saved. Total available: '+total);refreshDashboard()}
+async function createProduct(){const name=$('newName').value.trim(),sku=$('newSku').value.trim(),price=Number($('newPrice').value),category=$('newCategory').value.trim(),image_url=$('newImage').value.trim(),description=$('newDescription').value.trim();if(!name||!sku||!Number.isFinite(price)||price<0)return message('productMessage','Enter a product name, unique SKU and valid price.');const quantities=SIZES.map(s=>({size:s,quantity:Number($('new-'+s).value)}));if(quantities.some(x=>!Number.isInteger(x.quantity)||x.quantity<0))return message('productMessage','Size stock must be whole numbers of zero or more.');const total=quantities.reduce((a,x)=>a+x.quantity,0);const {data,error}=await db.from('products').insert({name,sku,price,category,description,image_url,stock_quantity:total,is_active:true}).select('id').single();if(error)return message('productMessage','Could not create product: '+error.message);const rows=quantities.map(x=>({product_id:data.id,size:x.size,quantity:x.quantity}));const sr=await db.from('product_size_stock').insert(rows);if(sr.error){message('productMessage','Product created, but stock setup failed: '+sr.error.message);return}message('productMessage','Product and size stock created successfully.');['newName','newSku','newPrice','newCategory','newImage','newDescription'].forEach(id=>$(id).value='');renderNewSizes();refreshDashboard()}
+async function saveProduct(id){const price=Number($('price-'+id).value),is_active=$('active-'+id).value==='true';if(!Number.isFinite(price)||price<0)return alert('Enter a valid price.');const {error}=await db.from('products').update({price,is_active}).eq('id',id);if(error)return alert('Could not update product: '+error.message);alert('Product updated.');refreshDashboard()}
+async function saveOrder(id){const status=$('os-'+id).value,payment_status=$('ps-'+id).value;const {error}=await db.from('orders').update({status,payment_status}).eq('id',id);if(error)return alert('Could not update order: '+error.message);alert('Order updated.');refreshDashboard()}
+async function logoutAdmin(){await db.auth.signOut();adminUser=null;$('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden');$('logoutBtn').classList.add('hidden');message('loginMessage','You have logged out.')}
+(async()=>{const {data}=await db.auth.getSession();if(data.session){if(await verifyAdmin(data.session.user))showDashboard(data.session.user);else{$('loginMessage').textContent='Please sign in with the account registered in admin_user.';await db.auth.signOut()}}})();
 </script>
-</body>
-</html>
+</body></html>
