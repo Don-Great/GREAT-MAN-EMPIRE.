@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>GREAT-MAN EMPIRE | Admin</title>
+<style>
+:root{--gold:#d9b45b;--gold2:#f6df9a;--black:#080808;--panel:#111;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--black);color:#f6f2e9;font-family:Arial,Helvetica,sans-serif}
+header{padding:18px 5vw;border-bottom:1px solid #4d3c19;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+header h1{font:26px Georgia,serif;color:var(--gold);margin:0}header p{margin:5px 0 0;color:var(--muted);font-size:12px}
+main{max-width:1100px;margin:30px auto;padding:0 16px}.panel{background:#101010;border:1px solid #3b301b;padding:24px;margin:18px 0;border-radius:4px}
+h2{font:27px Georgia,serif;color:var(--gold);font-weight:400;margin:0 0 18px}
+label{display:block;color:#cdbb8d;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin:12px 0 6px}
+input,select{width:100%;background:#080808;border:1px solid #514326;color:#fff;padding:13px;border-radius:2px}
+button{cursor:pointer;background:linear-gradient(120deg,#a77a26,#f3d98d,#b68a35);color:#0a0906;border:0;padding:12px 18px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;font-size:11px;border-radius:2px;margin:10px 8px 0 0}
+button.secondary{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.muted{color:var(--muted);font-size:13px;line-height:1.6}.hidden{display:none!important}
+.notice{padding:12px;border:1px solid #514326;background:#0b0b0b;margin:12px 0;color:var(--gold2);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stat{background:#090909;border:1px solid #3b301b;padding:16px}.stat strong{display:block;color:var(--gold);font:26px Georgia,serif;margin-top:6px}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:650px;font-size:13px}th,td{text-align:left;padding:12px;border-bottom:1px solid #332a18;vertical-align:top}th{color:var(--gold2);font-weight:600}td select{min-width:130px;padding:8px}
+.order{border:1px solid #3b301b;padding:14px;margin:12px 0;background:#0b0b0b}.orderhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.gold{color:var(--gold)}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.panel{padding:17px}header h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>GREAT-MAN EMPIRE</h1><p>Private owner administration</p></div>
+  <button id="logoutBtn" class="secondary hidden" onclick="logoutAdmin()">Log out</button>
+</header>
+<main>
+  <section id="loginPanel" class="panel">
+    <h2>Admin Login</h2>
+    <p class="muted">Sign in with your existing GREAT-MAN EMPIRE account. Only an account listed in the admin_user table can enter.</p>
+    <label for="email">Email address</label><input id="email" type="email" autocomplete="username" placeholder="Your admin email">
+    <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Your account password">
+    <button onclick="adminLogin()">Sign in to dashboard</button>
+    <p id="loginMessage" class="notice" role="status">Your admin access will be checked securely against the admin_user table.</p>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="panel">
+      <h2>Admin Dashboard</h2>
+      <p id="welcome" class="muted"></p>
+      <div class="grid">
+        <div class="stat">Total orders<strong id="orderCount">—</strong></div>
+        <div class="stat">Products<strong id="productCount">—</strong></div>
+        <div class="stat">Pending payments<strong id="pendingCount">—</strong></div>
+      </div>
+      <button onclick="refreshDashboard()">Refresh dashboard</button>
+    </div>
+    <div class="panel">
+      <h2>Customer Orders</h2>
+      <p class="muted">Review each order and update its order status and payment status only after checking the transfer in your bank account.</p>
+      <div id="ordersArea" class="muted">Loading orders…</div>
+    </div>
+    <div class="panel">
+      <h2>Products & Stock</h2>
+      <div id="productsArea" class="muted">Loading products…</div>
+    </div>
+  </section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL='https://ezlnxtftzpphknnmoxkx.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_IcOkfzgiA6iknlqDuRfAyQ_j8K3s9_D';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>'₦'+Number(n||0).toLocaleString('en-NG');
+let adminUser=null;
+
+async function verifyAdmin(user){
+  if(!user)return false;
+  const {data,error}=await db.from('admin_user').select('user_id').eq('user_id',user.id).maybeSingle();
+  if(error){$('loginMessage').textContent='Could not verify admin access: '+error.message;return false}
+  return !!data;
+}
+function showDashboard(user){
+  adminUser=user;
+  $('loginPanel').classList.add('hidden');
+  $('dashboard').classList.remove('hidden');
+  $('logoutBtn').classList.remove('hidden');
+  $('welcome').textContent='Signed in as '+user.email+' · Admin access verified.';
+  refreshDashboard();
+}
+async function adminLogin(){
+  const email=$('email').value.trim().toLowerCase(),password=$('password').value;
+  if(!email||!password){$('loginMessage').textContent='Enter your email and password.';return}
+  $('loginMessage').textContent='Signing in and checking admin permission…';
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+  if(error){$('loginMessage').textContent=error.message;return}
+  const allowed=await verifyAdmin(data.user);
+  if(!allowed){
+    await db.auth.signOut();
+    $('loginMessage').textContent='Access denied. This account is not listed in admin_user. Use the existing admin account; do not create another account.';
+    return;
+  }
+  showDashboard(data.user);
+}
+async function refreshDashboard(){
+  if(!adminUser)return;
+  $('ordersArea').textContent='Loading orders…';$('productsArea').textContent='Loading products…';
+  const [or,pr]=await Promise.all([
+    db.from('orders').select('id,user_id,full_name,email,phone,shipping_address,total_amount,status,payment_status,created_at,payment_method,payment_reference,order_items(product_name,quantity,size,line_total)').order('created_at',{ascending:false}),
+    db.from('products').select('id,sku,name,price,stock_quantity,is_active').order('name')
+  ]);
+  if(or.error){$('ordersArea').textContent='Orders error: '+or.error.message;return}
+  if(pr.error){$('productsArea').textContent='Products error: '+pr.error.message}
+  const orders=or.data||[],products=pr.data||[];
+  $('orderCount').textContent=orders.length;
+  $('productCount').textContent=products.length;
+  $('pendingCount').textContent=orders.filter(o=>(o.payment_status||'').toLowerCase()!=='paid').length;
+  $('ordersArea').innerHTML=orders.length?orders.map(o=>`
+    <article class="order">
+      <div class="orderhead"><strong class="gold">Order ${esc(o.id)}</strong><span class="muted">${o.created_at?new Date(o.created_at).toLocaleString():''}</span></div>
+      <p><b>${esc(o.full_name||'Customer')}</b> · ${esc(o.email||'')} · ${esc(o.phone||'')}</p>
+      <p class="muted">Delivery: ${esc(o.shipping_address||'Not supplied')}<br>Payment method: ${esc(o.payment_method||'Not recorded')}<br>Reference: ${esc(o.payment_reference||'Not supplied')}</p>
+      <p>${(o.order_items||[]).map(i=>`${esc(i.product_name)} · ${esc(i.size||'Size not specified')} × ${esc(i.quantity)} — ${money(i.line_total)}`).join('<br>')}</p>
+      <p><strong class="gold">Total: ${money(o.total_amount)}</strong></p>
+      <div class="grid">
+        <div><label>Order status</label><select id="status-${esc(o.id)}"><option ${o.status==='pending'?'selected':''}>pending</option><option ${o.status==='processing'?'selected':''}>processing</option><option ${o.status==='shipped'?'selected':''}>shipped</option><option ${o.status==='delivered'?'selected':''}>delivered</option><option ${o.status==='cancelled'?'selected':''}>cancelled</option></select></div>
+        <div><label>Payment status</label><select id="payment-${esc(o.id)}"><option ${o.payment_status==='pending'?'selected':''}>pending</option><option ${o.payment_status==='paid'?'selected':''}>paid</option><option ${o.payment_status==='failed'?'selected':''}>failed</option><option ${o.payment_status==='refunded'?'selected':''}>refunded</option></select></div>
+      </div>
+      <button onclick="saveOrder('${esc(o.id)}')">Save order update</button>
+    </article>`).join(''):'No customer orders have been placed yet.';
+  $('productsArea').innerHTML=products.length?`<div class="tablewrap"><table><thead><tr><th>Product</th><th>SKU</th><th>Price</th><th>Stock</th><th>Active</th></tr></thead><tbody>${products.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.sku)}</td><td>${money(p.price)}</td><td>${esc(p.stock_quantity)}</td><td>${p.is_active?'Yes':'No'}</td></tr>`).join('')}</tbody></table></div>`:'No products found.';
+}
+async function saveOrder(id){
+  if(!adminUser)return;
+  const status=$('status-'+id).value,payment_status=$('payment-'+id).value;
+  const {error}=await db.from('orders').update({status,payment_status}).eq('id',id);
+  if(error){alert('Could not update order: '+error.message);return}
+  alert('Order updated successfully.');refreshDashboard();
+}
+async function logoutAdmin(){
+  await db.auth.signOut();adminUser=null;
+  $('dashboard').classList.add('hidden');$('loginPanel').classList.remove('hidden');$('logoutBtn').classList.add('hidden');
+  $('loginMessage').textContent='You have logged out.';
+}
+(async()=>{
+  const {data}=await db.auth.getSession();
+  if(data.session){
+    const ok=await verifyAdmin(data.session.user);
+    if(ok)showDashboard(data.session.user);
+    else {await db.auth.signOut();$('loginMessage').textContent='Please sign in with the account registered in admin_user.'}
+  }
+})();
+</script>
+</body>
+</html>
