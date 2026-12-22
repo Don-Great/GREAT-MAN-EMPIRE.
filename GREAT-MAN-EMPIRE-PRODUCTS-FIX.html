@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>GREAT-MAN EMPIRE | Luxury in Every Detail</title>
+<style>
+:root{--gold:#d9b45b;--gold2:#f6df9a;--black:#080808;--panel:#111;--muted:#aaa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--black);color:#f6f2e9;font-family:Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.gold{color:var(--gold)}.serif{font-family:Georgia,serif;letter-spacing:.06em}
+#intro{position:fixed;inset:0;z-index:50;background:radial-gradient(ellipse at center,#211b0d 0,#080808 62%);display:grid;place-items:center;transition:opacity .8s}
+.intro-inner{text-align:center;position:relative;z-index:2;animation:boom 1.2s cubic-bezier(.2,.8,.2,1) both}
+.intro-logo{width:min(72vw,420px);filter:drop-shadow(0 0 12px #d9b45b88);animation:pulse 2.7s ease-in-out infinite,shine 3.5s linear infinite}
+.intro-caption{color:var(--gold2);letter-spacing:.38em;font-size:10px;margin-top:22px}.intro-actions{display:flex;justify-content:center;gap:12px;margin-top:28px;flex-wrap:wrap}.meteor{position:absolute;top:8%;right:8%;width:150px;height:3px;background:linear-gradient(90deg,transparent,#fff2b5,#d9a83e);border-radius:50%;box-shadow:0 0 12px 4px #e9c66b;transform:rotate(135deg);animation:meteor-hit 1.35s ease-in forwards;z-index:1}.meteor:after{content:'';position:absolute;right:0;top:-5px;width:12px;height:12px;border-radius:50%;background:#fff8d9;box-shadow:0 0 20px 8px #f1cf72}@keyframes meteor-hit{0%{opacity:0;transform:translate(0,-20px) rotate(135deg) scale(.4)}18%{opacity:1}75%{opacity:1;transform:translate(-42vw,38vh) rotate(135deg) scale(1.2)}100%{opacity:0;transform:translate(-48vw,45vh) rotate(135deg) scale(.1)}}
+@keyframes boom{0%{opacity:0;transform:scale(.18)}55%{opacity:1;transform:scale(1.12)}75%{transform:scale(.96)}100%{transform:scale(1)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.055)}}
+@keyframes shine{0%,65%{filter:drop-shadow(0 0 5px #d9b45b55)}80%{filter:drop-shadow(0 0 28px #ffe6a8)}100%{filter:drop-shadow(0 0 8px #d9b45b88)}}
+.spark{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe8a5;box-shadow:0 0 14px 4px #d9b45b;animation:fall 3.5s linear infinite;opacity:0}
+@keyframes fall{0%{transform:translateY(-10vh) scale(.3);opacity:0}15%{opacity:1}100%{transform:translateY(110vh) scale(1.4);opacity:0}}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;border-bottom:1px solid #4d3c19;background:#080808;position:sticky;top:0;z-index:10}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:150px;height:62px;object-fit:contain;object-position:left center;display:block}.brand strong{display:none}
+nav{display:flex;gap:22px;align-items:center}nav button,.linkbtn{background:none;border:0;color:#eee;font-size:12px;letter-spacing:.12em;text-transform:uppercase}nav button:hover,.linkbtn:hover{color:var(--gold)}
+main{min-height:70vh}.hero{min-height:calc(100vh - 76px);position:relative;display:flex;align-items:center;overflow:hidden;background:linear-gradient(90deg,#050505 0%,#050505dd 45%,#05050544 100%),url('polo-look-1.png') center/cover}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.48;z-index:0}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#080808 0%,transparent 35%,#08080844 100%);pointer-events:none}
+.hero-content{position:relative;z-index:1;padding:9vw;max-width:760px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.35em;text-transform:uppercase}
+h1{font:clamp(42px,7vw,88px)/.98 Georgia,serif;font-weight:400;margin:20px 0}.hero p{max-width:470px;line-height:1.8;color:#d0c9ba}
+.btn{background:linear-gradient(120deg,#a77a26,#f3d98d,#b68a35);color:#0a0906;border:0;padding:15px 24px;font-weight:bold;letter-spacing:.12em;text-transform:uppercase;font-size:11px;border-radius:2px}
+.btn.outline{background:transparent;border:1px solid var(--gold);color:var(--gold)}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.section{padding:75px 6vw}.section-head{text-align:center;margin-bottom:35px}.section-head h2{font:clamp(30px,4vw,48px) Georgia,serif;font-weight:400;margin:10px}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.product{background:#111;border:1px solid #332a18;overflow:hidden;transition:.25s}.product:hover{transform:translateY(-7px);border-color:var(--gold);box-shadow:0 15px 40px #000}
+.product img{width:100%;height:310px;object-fit:cover;background:#eee}.product-body{padding:20px}.product h3{font:22px Georgia,serif;margin:0 0 8px}.price{color:var(--gold);font-size:18px;margin:12px 0}.product small{color:#aaa}
+.panel{max-width:920px;margin:40px auto;padding:32px;background:#101010;border:1px solid #3b301b}.panel h2{font:32px Georgia,serif;color:var(--gold);font-weight:400}
+.field{display:flex;flex-direction:column;gap:7px;margin:12px 0}.field label{font-size:11px;color:#cdbb8d;letter-spacing:.1em;text-transform:uppercase}.field input,.field select,.field textarea{width:100%;background:#080808;border:1px solid #514326;color:#fff;padding:13px;border-radius:2px}.field textarea{min-height:100px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.muted{color:#aaa;font-size:13px;line-height:1.7}.goldline{height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:25px 0}
+.account{padding:16px;background:#0a0a0a;border:1px solid #4b3b1b;margin:10px 0}.account b{color:var(--gold)}.account button{float:right}
+.tabs{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.tabs button{padding:10px 15px;background:#151515;color:#ddd;border:1px solid #514326}.tabs button.active{background:#c49a43;color:#080808}
+footer{border-top:1px solid #4d3c19;padding:35px 6vw;color:#aaa;font-size:12px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1b1b1b;border:1px solid var(--gold);padding:14px 20px;z-index:80;max-width:90vw}
+.cartline{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #333}
+.quantity{width:75px!important}.badge{display:inline-block;border:1px solid #7c642e;color:var(--gold);padding:5px 9px;font-size:10px;letter-spacing:.1em}
+@media(max-width:760px){header{height:auto;min-height:70px;padding:12px 4vw;align-items:center}.brand img{width:112px;height:52px}.brand strong{font-size:14px}nav{gap:9px;flex-wrap:wrap;justify-content:flex-end}nav button{font-size:9px;padding:5px}.hero{min-height:78vh}.products{grid-template-columns:1fr}.product img{height:280px}.formgrid{grid-template-columns:1fr}.section{padding:55px 5vw}.panel{margin:20px 4vw;padding:22px}}
+</style>
+</head>
+<body>
+<div id="intro"><div class="meteor"></div>
+  <div class="intro-inner"><img class="intro-logo" src="logo.jpg" alt="GREAT-MAN EMPIRE official logo"><div class="intro-caption">LUXURY • CONFIDENCE • DISTINCTION</div><div class="intro-actions"><button class="btn" onclick="enterAccount('register')">Register</button><button class="btn outline" onclick="enterAccount('login')">Login</button></div></div>
+</div>
+<header>
+ <div class="brand"><img src="logo.jpg" alt="GREAT-MAN EMPIRE logo"><strong>GREAT-MAN EMPIRE</strong></div>
+ <nav>
+  <button onclick="showPage('home')">Home</button><button onclick="showPage('shop')">Shop</button><button onclick="showPage('orders')">My Orders</button><button onclick="showPage('about')">About Me</button><button onclick="showPage('inquiries')">Inquiries</button><button onclick="showPage('account')">Account</button>
+ </nav>
+</header>
+<main>
+<section id="home" class="page">
+ <div class="hero"><video class="hero-video" autoplay muted loop playsinline poster="polo-look-1.png"><source src="runway.mp4" type="video/mp4"></video><div class="hero-content"><div class="eyebrow">The signature collection</div><h1>Wear your<br><span class="gold">greatness.</span></h1><p>GREAT-MAN EMPIRE brings confidence and distinction to everyday style. Discover statement essentials finished with our signature black-and-gold identity.</p><div class="actions"><button class="btn" onclick="showPage('shop')">Shop collection</button><button class="btn outline" onclick="showPage('about')">Discover our story</button></div></div></div>
+ <div class="section"><div class="section-head"><div class="eyebrow">Selected pieces</div><h2>Made to stand apart</h2></div><div id="featured" class="products"></div></div>
+</section>
+<section id="shop" class="page hidden"><div class="section"><div class="section-head"><div class="eyebrow">The collection</div><h2>Shop GREAT-MAN EMPIRE</h2><p class="muted">Choose your piece, select a quantity and add it to your order.</p></div><div id="products" class="products"></div></div></section>
+<section id="checkout" class="page hidden"><div class="panel"><div class="eyebrow">Your selection</div><h2>Order & payment</h2><div id="cart"></div><div class="goldline"></div><div class="field"><label>Full name</label><input id="buyerName" placeholder="Your full name"></div><div class="field"><label>Delivery address</label><textarea id="buyerAddress" placeholder="Enter your delivery address"></textarea></div><div class="field"><label>Phone / WhatsApp</label><input id="buyerPhone" placeholder="+234..."></div><h3 class="gold">Choose bank transfer account</h3>
+ <div class="account"><b>OPay</b><p>Account name: Ikems Great Chukwunonso<br>Account number: 9049061699</p><button class="btn outline" onclick="copyText('9049061699')">Copy number</button></div>
+ <div class="account"><b>GTBank</b><p>Account name: Ikems Great Chukwunonso<br>Account number: 0567708657</p><button class="btn outline" onclick="copyText('0567708657')">Copy number</button></div>
+ <p class="muted">Transfer the exact order total to either account. Your order will remain pending until the store owner verifies the payment in their bank account.</p>
+ <div class="field"><label>Which account did you pay?</label><select id="paidTo"><option>OPay</option><option>GTBank</option></select></div>
+ <div class="field"><label>Payment reference / transaction ID (paste details here)</label><textarea id="paymentRef" placeholder="Paste your transfer reference or transaction details"></textarea></div>
+ <div class="field"><label>Upload transfer receipt (optional)</label><input id="receipt" type="file" accept="image/*,.pdf"></div>
+ <button class="btn" onclick="placeOrder()">Submit order for payment verification</button>
+ <p class="muted">Important: Clicking submit does not confirm that money has arrived. The store owner must verify the transfer before an order is marked PAID.</p>
+ </div></section>
+<section id="orders" class="page hidden"><div class="panel"><div class="eyebrow">Customer account</div><h2>My Orders</h2><div id="orderList" class="muted">Sign in to view your order history on this device.</div></div></section>
+<section id="about" class="page hidden"><div class="panel"><div class="eyebrow">The founder</div><h2>Ikems Great Chukwunonso</h2><div class="formgrid"><img src="founder-portrait-1.jpg" style="width:100%;max-height:460px;object-fit:cover" alt="Founder portrait"><div><p class="gold">Founder, GREAT-MAN EMPIRE</p><p class="muted">Ikems Great Chukwunonso is a fashion model and the founder of GREAT-MAN EMPIRE, a clothing brand built around confidence, ambition and distinctive personal style.</p><p class="muted">With a passion for fashion, runway modelling and creative expression, he is building a brand that brings a bold luxury identity to everyday essentials.</p><p class="muted">GREAT-MAN EMPIRE represents more than clothing. It is a statement of self-belief, quality and the courage to stand out.</p></div></div><div class="goldline"></div><div class="formgrid"><img src="founder-portrait-2.jpg" style="width:100%;max-height:390px;object-fit:cover" alt="Founder in white shirt"><img src="founder-full-length.jpg" style="width:100%;max-height:390px;object-fit:cover" alt="Founder full length"></div></div></section>
+<section id="inquiries" class="page hidden"><div class="panel"><div class="eyebrow">We're here to help</div><h2>Inquiries & contact</h2><p class="muted">For product questions, sizing, delivery and collaboration inquiries, contact GREAT-MAN EMPIRE.</p><p>WhatsApp: <a class="gold" href="https://wa.me/2349049061699">+234 904 906 1699</a></p><p>Instagram: <a class="gold" href="https://instagram.com/Chimonso090">@Chimonso090</a></p><p>Email: <a class="gold" href="mailto:ikemsgreat57@gmail.com">ikemsgreat57@gmail.com</a></p><p class="muted">Facebook page: coming soon.</p><div class="field"><label>Send an inquiry</label><textarea id="inquiryText" placeholder="Write your question"></textarea></div><button class="btn" onclick="sendInquiry()">Send via WhatsApp</button></div></section>
+<section id="account" class="page hidden"><div class="panel"><div class="eyebrow">Customer access</div><h2>Welcome to the Empire</h2><div class="tabs"><button id="regTab" class="active" onclick="accountMode('register')">Register</button><button id="loginTab" onclick="accountMode('login')">Login</button></div>
+ <div id="registerForm"><div class="formgrid"><div class="field"><label>First name</label><input id="firstName"></div><div class="field"><label>Surname</label><input id="surname"></div><div class="field"><label>Username</label><input id="username"></div><div class="field"><label>Email</label><input id="regEmail" type="email"></div><div class="field"><label>Date of birth</label><input id="dob" type="date"></div><div class="field"><label>Password (6–12 characters)</label><input id="regPassword" type="password" minlength="6" maxlength="12"></div></div><button class="btn" onclick="register()">Create account</button></div>
+ <div id="loginForm" class="hidden"><div class="field"><label>Email</label><input id="loginEmail" type="email"></div><div class="field"><label>Password</label><input id="loginPassword" type="password" minlength="6" maxlength="12"></div><button class="btn" onclick="login()">Login</button></div>
+ <div class="goldline"></div><p id="sessionInfo" class="muted">You are browsing as a guest.</p><button class="btn outline" onclick="logout()">Log out</button></div></section>
+</main>
+<footer><div>© <span id="year"></span> GREAT-MAN EMPIRE. All rights reserved.</div><div>Luxury • Confidence • Distinction</div><div><a class="gold" href="mailto:ikemsgreat57@gmail.com">Contact the founder</a></div></footer>
+<div id="toast" class="toast hidden"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// GREAT-MAN EMPIRE — Supabase-connected storefront
+const SUPABASE_URL = 'https://xyzzjsnfuhgkxmvrlkva.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_fI3NBx6I4vpOisedoqVPtw_KZvKOtSQ';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+let currentUser = null;
+let products = [];
+let cartItems = [];
+const money = n => '₦' + Number(n || 0).toLocaleString('en-NG');
+const byId = id => document.getElementById(id);
+const safe = value => String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+function toast(message) {
+  const box = byId('toast');
+  box.textContent = message;
+  box.classList.remove('hidden');
+  window.setTimeout(() => box.classList.add('hidden'), 4000);
+}
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(page => page.classList.add('hidden'));
+  const page = byId(id);
+  if (page) page.classList.remove('hidden');
+  if (id === 'orders') renderOrders();
+  window.scrollTo(0, 0);
+}
+
+function enterAccount(mode) {
+  byId('intro').style.display = 'none';
+  showPage('account');
+  accountMode(mode);
+}
+
+function accountMode(mode) {
+  byId('registerForm').classList.toggle('hidden', mode !== 'register');
+  byId('loginForm').classList.toggle('hidden', mode !== 'login');
+  byId('regTab').classList.toggle('active', mode === 'register');
+  byId('loginTab').classList.toggle('active', mode === 'login');
+}
+
+function updateSession() {
+  byId('sessionInfo').textContent = currentUser
+    ? 'Signed in as ' + currentUser.email
+    : 'You are browsing as a guest.';
+}
+
+async function loadProducts() {
+  const shop = byId('products');
+  const featured = byId('featured');
+  shop.innerHTML = '<p class="muted">Loading the collection…</p>';
+  featured.innerHTML = '<p class="muted">Loading the collection…</p>';
+
+  // Request only the columns used by the storefront. This avoids a missing
+  // optional description column preventing every product from appearing.
+  const { data, error } = await db.from('products')
+    .select('id,sku,name,price,image_url')
+    .eq('is_active', true)
+    .order('name', { ascending: true });
+
+  if (error) {
+    const message = 'Products could not be loaded. ' + error.message;
+    shop.innerHTML = '<p class="muted">' + safe(message) + '</p>';
+    featured.innerHTML = '<p class="muted">' + safe(message) + '</p>';
+    toast(message);
+    console.error('GREAT-MAN EMPIRE product query failed:', error);
+    return;
+  }
+
+  products = Array.isArray(data) ? data : [];
+  shop.innerHTML = productCards();
+  featured.innerHTML = productCards();
+  if (!products.length) {
+    const empty = '<p class="muted">No active products were returned from the store database.</p>';
+    shop.innerHTML = empty;
+    featured.innerHTML = empty;
+  }
+}
+
+function productCards() {
+  if (!products.length) return '<p class="muted">No products are available right now.</p>';
+  return products.map(product => `
+    <article class="product">
+      <img src="${safe(product.image_url)}" alt="${safe(product.name)}">
+      <div class="product-body">
+        <h3>${safe(product.name)}</h3>
+        <small>${safe(product.description || 'GREAT-MAN EMPIRE signature collection')}</small>
+        <div class="price">${money(product.price)}</div>
+        <div class="field"><label>Quantity</label>
+          <input class="quantity" type="number" id="qty-${safe(product.sku)}" min="1" max="99" value="1">
+        </div>
+        ${product.sku === 'tank' ? `<div class="field"><label>Design</label><select id="variant-tank"><option>Tank Top Design 1</option><option>Tank Top Design 2</option></select></div>` : ''}
+        <button class="btn" onclick="addToCart('${safe(product.sku)}')">Add to order</button>
+      </div>
+    </article>`).join('');
+}
+
+function addToCart(sku) {
+  const product = products.find(item => item.sku === sku);
+  if (!product) return toast('That product is not available.');
+  const quantity = Math.max(1, Math.min(99, parseInt(byId('qty-' + sku).value, 10) || 1));
+  const variant = sku === 'tank' ? byId('variant-tank').value : '';
+  const existing = cartItems.find(item => item.sku === sku && item.variant === variant);
+  if (existing) existing.quantity = Math.min(99, existing.quantity + quantity);
+  else cartItems.push({ sku, name: product.name, price: Number(product.price), quantity, variant });
+  toast('Added to your order.');
+  let shortcut = byId('cartShortcut');
+  if (!shortcut) {
+    shortcut = document.createElement('button');
+    shortcut.id = 'cartShortcut';
+    shortcut.className = 'btn';
+    shortcut.textContent = 'View order & checkout';
+    shortcut.style = 'position:fixed;right:18px;bottom:18px;z-index:20';
+    shortcut.onclick = openCheckout;
+    document.body.appendChild(shortcut);
+  }
+}
+
+function renderCart() {
+  const total = cartItems.reduce((sum, item) => sum + item.price * item.quantity, 0);
+  byId('cart').innerHTML = cartItems.length
+    ? cartItems.map((item, index) => `<div class="cartline"><div>${safe(item.name)} ${item.variant ? '<small>(' + safe(item.variant) + ')</small>' : ''}<br><small>${money(item.price)} × ${item.quantity}</small></div><b>${money(item.price * item.quantity)}</b><button class="linkbtn" onclick="removeItem(${index})">Remove</button></div>`).join('') + `<h3 class="gold">Total: ${money(total)}</h3>`
+    : 'Your order is empty.';
+}
+
+function removeItem(index) {
+  cartItems.splice(index, 1);
+  renderCart();
+}
+
+function openCheckout() {
+  if (!cartItems.length) return toast('Add an item first.');
+  renderCart();
+  showPage('checkout');
+}
+
+async function register() {
+  const first = byId('firstName').value.trim();
+  const last = byId('surname').value.trim();
+  const username = byId('username').value.trim();
+  const email = byId('regEmail').value.trim().toLowerCase();
+  const dob = byId('dob').value;
+  const password = byId('regPassword').value;
+  if (!first || !last || !username || !email || !dob || password.length < 6 || password.length > 12) {
+    return toast('Complete every field. Password must be 6–12 characters.');
+  }
+  const { data, error } = await db.auth.signUp({
+    email, password,
+    options: { data: { full_name: first + ' ' + last, username, dob } }
+  });
+  if (error) return toast(error.message);
+  if (data.session) {
+    currentUser = data.user;
+    updateSession();
+    byId('intro').style.display = 'none';
+    showPage('home');
+    toast('Your account has been created successfully. Welcome to GREAT-MAN EMPIRE.');
+  } else {
+    // Email confirmation is enabled: move the customer directly to Login.
+    accountMode('login');
+    byId('loginEmail').value = email;
+    toast('Registration submitted. Check your email to confirm your account, then log in.');
+  }
+}
+
+async function login() {
+  const email = byId('loginEmail').value.trim().toLowerCase();
+  const password = byId('loginPassword').value;
+  if (!email || !password) return toast('Enter your email and password.');
+  const { data, error } = await db.auth.signInWithPassword({ email, password });
+  if (error) return toast(error.message);
+  currentUser = data.user;
+  updateSession();
+  byId('intro').style.display = 'none';
+  showPage('home');
+  toast('Welcome back. You are signed in.');
+}
+
+async function logout() {
+  const { error } = await db.auth.signOut();
+  if (error) return toast(error.message);
+  currentUser = null;
+  updateSession();
+  toast('You have logged out.');
+}
+
+async function placeOrder() {
+  if (!currentUser) {
+    toast('Please log in before placing an order.');
+    showPage('account');
+    accountMode('login');
+    return;
+  }
+  if (!cartItems.length) return toast('Your order is empty.');
+  const name = byId('buyerName').value.trim();
+  const address = byId('buyerAddress').value.trim();
+  const phone = byId('buyerPhone').value.trim();
+  const paymentMethod = byId('paidTo').value;
+  const paymentReference = byId('paymentRef').value.trim();
+  if (!name || !address || !phone) return toast('Please complete your delivery details.');
+  const orderItems = cartItems.map(item => ({ sku: item.sku, quantity: item.quantity }));
+  const { data: orderId, error } = await db.rpc('place_order', {
+    p_full_name: name,
+    p_email: currentUser.email,
+    p_phone: phone,
+    p_address: address,
+    p_payment_method: paymentMethod,
+    p_payment_reference: paymentReference,
+    p_items: orderItems
+  });
+  if (error) return toast('Order could not be submitted: ' + error.message);
+  const message = `Hello GREAT-MAN EMPIRE. I submitted order ${orderId}. Payment method: ${paymentMethod}. Please verify my transfer.`;
+  window.open('https://wa.me/2349049061699?text=' + encodeURIComponent(message), '_blank');
+  cartItems = [];
+  renderCart();
+  toast('Order submitted. Payment remains pending until the owner verifies it.');
+  showPage('orders');
+}
+
+async function renderOrders() {
+  if (!currentUser) {
+    byId('orderList').textContent = 'Please sign in to view your orders.';
+    return;
+  }
+  byId('orderList').textContent = 'Loading your orders...';
+  const { data, error } = await db.from('orders')
+    .select('id,created_at,status,payment_status,total_amount,order_items(product_name,quantity,line_total)')
+    .eq('user_id', currentUser.id)
+    .order('created_at', { ascending: false });
+  if (error) {
+    byId('orderList').textContent = 'Could not load orders: ' + error.message;
+    return;
+  }
+  byId('orderList').innerHTML = data && data.length
+    ? data.map(order => `<div class="account"><b>Order ${safe(order.id)}</b><p>${new Date(order.created_at).toLocaleString()}<br>${(order.order_items || []).map(item => `${safe(item.product_name)} × ${item.quantity}`).join('<br>')}<br>Total: ${money(order.total_amount)}</p><span class="badge">${safe(order.status)} / ${safe(order.payment_status)}</span></div>`).join('')
+    : 'No orders yet.';
+}
+
+function copyText(value) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(value).then(() => toast('Account number copied: ' + value)).catch(() => toast('Account number: ' + value));
+  } else toast('Account number: ' + value);
+}
+
+function sendInquiry() {
+  const message = byId('inquiryText').value.trim();
+  if (!message) return toast('Write your inquiry first.');
+  window.open('https://wa.me/2349049061699?text=' + encodeURIComponent(message), '_blank');
+}
+
+byId('year').textContent = new Date().getFullYear();
+updateSession();
+db.auth.onAuthStateChange((_event, session) => {
+  currentUser = session ? session.user : null;
+  updateSession();
+});
+
+(async function startStore() {
+  const { data, error } = await db.auth.getSession();
+  if (error) toast('Account session could not be checked: ' + error.message);
+  currentUser = data && data.session ? data.session.user : null;
+  updateSession();
+  await loadProducts();
+})();
+</script>
+</body></html>
