@@ -1,0 +1,41 @@
+GREAT-MAN EMPIRE — PWA FIX FOR index.html
+
+I checked the live index.html in your GitHub repository. It currently has:
+- the theme-color meta tag
+- NO manifest link
+- NO Apple touch icon link
+- NO service-worker registration
+
+Make these two small additions. Do NOT replace your whole index.html with this file.
+
+1) In index.html, inside <head>, immediately after:
+<meta name="theme-color" content="#080808">
+
+ADD:
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+2) In index.html, immediately before the closing </body> tag, ADD:
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js")
+      .then(registration => {
+        console.log("GREAT-MAN EMPIRE service worker registered:", registration.scope);
+      })
+      .catch(error => {
+        console.error("GREAT-MAN EMPIRE service worker registration failed:", error);
+      });
+  });
+}
+</script>
+
+IMPORTANT:
+- Keep all existing shop, Supabase, login, orders, and admin code.
+- Do not remove or replace any existing script.
+- Save and commit the edited index.html in GitHub.
+- Make sure the updated commit is deployed to Vercel.
+- The manifest references /icons/icon-192.png, /icons/icon-512.png, and /icons/icon-512-maskable.png. All three files must exist in the repository at those exact paths. If any is missing, the service worker's cache.addAll() can fail.
